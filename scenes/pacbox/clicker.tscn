@@ -4,6 +4,8 @@
 
 [node name="Clicker" type="Area2D" unique_id=881771067 groups=["clickers"]]
 script = ExtResource("1_4e1fo")
+hover_sound_volume_db = null
+click_sound_volume_db = null
 
 [node name="StillImg" type="Sprite2D" parent="." unique_id=1733266705]
 
@@ -14,8 +16,6 @@ visible = false
 visible = false
 
 [node name="HoverSound" type="AudioStreamPlayer" parent="." unique_id=1030558179]
-
-[node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=1933397200]
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]

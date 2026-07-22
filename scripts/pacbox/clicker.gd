@@ -9,7 +9,9 @@ enum DisplayMode {STILL_IMAGE, ANIMATED_IMAGE, HIDDEN_IMAGE}
 @export var hover_image: Texture2D
 @export var hover_shape: Polygon2D
 @export var hover_sound: AudioStream
+@export var hover_sound_volume_db: float = 0.0
 @export var click_sound: AudioStream
+@export var click_sound_volume_db: float = 0.0
 @export var event_id: String = "DEFAULT"
 @export var flag_id: String = ""
 
@@ -18,7 +20,6 @@ enum DisplayMode {STILL_IMAGE, ANIMATED_IMAGE, HIDDEN_IMAGE}
 @onready var hover_sprite_node = $HoverImg
 @onready var hover_shape_node = null
 @onready var hover_sound_node = $HoverSound
-@onready var click_sound_node = $ClickSound
 
 var hoverable = true
 
@@ -37,7 +38,7 @@ func _ready() -> void:
 		hover_shape_node.visible = false
 	
 	hover_sound_node.stream = hover_sound
-	click_sound_node.stream = click_sound
+	hover_sound_node.volume_db = hover_sound_volume_db
 	
 	update_display_mode(display_mode)
 
@@ -79,7 +80,7 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 	if event is InputEventMouseButton and event.pressed and event.button_index == 1:
 		if PACBox.hoverable:
 			get_viewport().set_input_as_handled()
-			click_sound_node.play()
+			PACBox.play_global_sound(click_sound, click_sound_volume_db)
 			call_event()
 
 func _on_mouse_entered() -> void:

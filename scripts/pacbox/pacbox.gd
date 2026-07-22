@@ -43,6 +43,16 @@ func set_flag(key: String, val: bool = true) -> bool:
 	flags.flags[key] = val
 	return ret_val
 
+func play_global_sound(sound: AudioStream, volume_db: float = 0.0) -> void:
+	
+	var player = AudioStreamPlayer.new()
+	player.stream = sound
+	player.volume_db = volume_db
+	add_child(player)
+	
+	player.finished.connect(player.queue_free)
+	player.play()
+
 func fade_to_room(id: String) -> bool:
 	
 	hoverable = false
