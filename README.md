@@ -11,7 +11,6 @@ Last updated in Godot 4.8!
 - Set the initial room in `main.gd`
 - Room scenes don't have a set format, but `room_template.tscn` is provided for easy duplicating
 - Instantiate `clicker.tscn` to make clicker events
-- Place all clickers as children of the `Clickers` node in the room scene
 - Attach a CollisionShape2D or CollisionPolygon2D to each clicker to define its clickable area
 - Customize clickers with export variables
 - Clicker event IDs hook up to `events.gd`, where you can define actions that call on the `pacbox.gd` API
