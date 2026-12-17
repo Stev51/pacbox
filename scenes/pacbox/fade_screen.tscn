@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bhd7r43wes5iy"]
 
-[ext_resource type="Script" uid="uid://bdjm2jl8w7l26" path="res://scripts/pacbox/fade_screen.gd" id="1_wuq2t"]
+[ext_resource type="Script" uid="uid://bdjm2jl8w7l26" path="res://scripts/pacbox/core/fade_screen.gd" id="1_wuq2t"]
 
 [sub_resource type="Animation" id="Animation_wuq2t"]
 length = 0.001

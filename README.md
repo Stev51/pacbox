@@ -15,6 +15,7 @@ Last updated in Godot 4.8!
 - Customize clickers with export variables
 - Clicker event IDs hook up to `events.gd`, where you can define actions that call on the `pacbox.gd` API
 - Story variables can be pre-defined in `flags.gd` or created during gameplay through events
+- Customize values in `parameters.gd`
 - Examples provided; play through the placeholder rooms and inspect how they work for reference
 
 More detailed usage instructions to come at some point

@@ -1,4 +1,4 @@
-class_name Flags extends Node
+class_name Flags
 
 var flags = {
 	"demo_flag": false

@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var events = Events.new()
 @onready var flags = Flags.new()
+@onready var params = Parameters.new()
 
 @onready var room_node = $Room
 

@@ -1,4 +1,4 @@
 extends Node2D
 
 func _ready() -> void:
-	PACBox.start("demo_room_1")
+	PACBox.start("test_room_TEMP")

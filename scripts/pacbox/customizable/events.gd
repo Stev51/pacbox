@@ -1,4 +1,4 @@
-class_name Events extends Node
+class_name Events
 
 func call_event(id: String) -> void:
 	match id:
