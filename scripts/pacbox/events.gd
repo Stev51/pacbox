@@ -16,7 +16,7 @@ func call_event(id: String) -> void:
 			
 		"demo_event_dialog_2":
 			
-			PACBox.set_flag("demo_flag")
+			PACBox.set_flag("demo_flag", true)
 			PACBox.queue_dialog("demo_timeline_2")
 			
 		"demo_event_dialog_3":
