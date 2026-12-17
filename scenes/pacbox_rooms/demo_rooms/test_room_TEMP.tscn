@@ -13,9 +13,17 @@ size = Vector2(128, 128)
 
 [node name="DemoRoom1" type="Node2D" unique_id=285811660]
 
+[node name="LeftBound" type="Marker2D" parent="." unique_id=18866549]
+position = Vector2(-345, 384)
+
+[node name="RightBound" type="Marker2D" parent="." unique_id=1367285951]
+position = Vector2(1448, 395)
+
 [node name="Movables" type="Node2D" parent="." unique_id=1629414623]
 
-[node name="MovementController" parent="Movables" unique_id=1996251193 instance=ExtResource("1_b1ia2")]
+[node name="MovementController" parent="Movables" unique_id=1996251193 node_paths=PackedStringArray("left_bound", "right_bound") instance=ExtResource("1_b1ia2")]
+left_bound = NodePath("../../LeftBound")
+right_bound = NodePath("../../RightBound")
 
 [node name="Background" type="Sprite2D" parent="Movables" unique_id=1243415851]
 texture = ExtResource("1_phli8")

@@ -1,5 +1,8 @@
 extends Node2D
 
+@export var left_bound: Marker2D
+@export var right_bound: Marker2D
+
 @onready var parent: Node2D
 
 func _ready() -> void:
@@ -8,9 +11,6 @@ func _ready() -> void:
 	parent = get_parent() as Node2D
 	if not parent:
 		print("ERROR: Movement controller instantiated with invalid parent! Parent should be Node2D or descendent. Movement will be disabled in current room.")
-	
-	# Set movement bounds
-	pass
 
 func _physics_process(delta: float) -> void:
 	if parent:
@@ -29,4 +29,16 @@ func get_move_speed(delta: float) -> float:
 	return move_speed
 
 func move_room(move_speed: float) -> void:
-	parent.position.x += move_speed
+	
+	var new_pos = parent.position.x + move_speed
+	
+	if left_bound:
+		if new_pos > -left_bound.position.x:
+			new_pos = -left_bound.position.x
+	
+	if right_bound:
+		var viewport_x := get_viewport_rect().size.x
+		if new_pos - viewport_x < -right_bound.position.x:
+			new_pos = viewport_x - right_bound.position.x
+	
+	parent.position.x = new_pos
