@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bw8usn1274fya"]
+
+[ext_resource type="PackedScene" uid="uid://b207xcw7b4ke5" path="res://scenes/pacbox/bounded_movement_controller.tscn" id="1_8euds"]
+
+[node name="RoomTemplate" type="Node2D" unique_id=285811660]
+
+[node name="Immovables" type="Node2D" parent="." unique_id=1344116053]
+
+[node name="LeftBound" type="Marker2D" parent="Immovables" unique_id=1331299926]
+
+[node name="RightBound" type="Marker2D" parent="Immovables" unique_id=1475812750]
+position = Vector2(1152, 0)
+
+[node name="Movables" type="Node2D" parent="." unique_id=1018136866]
+
+[node name="BoundedMovementController" parent="Movables" unique_id=1996251193 node_paths=PackedStringArray("left_bound", "right_bound") instance=ExtResource("1_8euds")]
+left_bound = NodePath("../../Immovables/LeftBound")
+right_bound = NodePath("../../Immovables/RightBound")
+
+[node name="Background" type="Sprite2D" parent="Movables" unique_id=850041122]
+centered = false
+
+[node name="Clickers" type="Node2D" parent="Movables" unique_id=1752323861]

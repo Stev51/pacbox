@@ -7,9 +7,10 @@ Last updated in Godot 4.8!
 ## Usage
 
 - Copy to a new project for each new game
-- Store room scenes in `res://scenes/pacbox_rooms/`
+- Store room scenes in `res://scenes/pacbox_rooms/` (subdirectories included)
 - Set the initial room in `main.gd`
-- Room scenes don't have a set format, but room template scenes are provided for easy duplicating
+- Basic room scenes don't have a set format, but room template scenes are provided for easy duplicating
+- Attach `bounded_movement_controller.tscn` or `wrapped_movement_controller.tscn` to a room scene to provide mouse-based movement (or use the room templates)
 - Instantiate `clicker.tscn` to make clicker events
 - Attach a CollisionShape2D or CollisionPolygon2D to each clicker to define its clickable area
 - Customize clickers with export variables

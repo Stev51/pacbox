@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://u805ruvicv7a"]
+
+[ext_resource type="Script" uid="uid://bdbn3sbsqddj1" path="res://scripts/pacbox/core/wrapped_movement_controller.gd" id="1_4nb1x"]
+
+[node name="WrappedMovementController" type="Node2D" unique_id=795028048]
+script = ExtResource("1_4nb1x")

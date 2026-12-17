@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b207xcw7b4ke5"]
+
+[ext_resource type="Script" uid="uid://bh3nfrslwhn5" path="res://scripts/pacbox/core/bounded_movement_controller.gd" id="1_tqcxc"]
+
+[node name="BoundedMovementController" type="Node2D" unique_id=1996251193]
+script = ExtResource("1_tqcxc")

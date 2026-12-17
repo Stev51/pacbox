@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://b207xcw7b4ke5"]
-
-[ext_resource type="Script" uid="uid://bh3nfrslwhn5" path="res://scripts/pacbox/core/movement_controller.gd" id="1_r327v"]
-
-[node name="MovementController" type="Node2D" unique_id=1996251193]
-script = ExtResource("1_r327v")
