@@ -71,10 +71,11 @@ func switch_room(id: String) -> bool:
 	
 	hoverable = false
 	
-	var path_name = "res://scenes/pacbox_rooms/" + id + ".tscn"
+	#var path_name = "res://scenes/pacbox_rooms/" + id + ".tscn"
+	var path_name = find_path("res://scenes/pacbox_rooms/", id)
 	
-	if not ResourceLoader.exists(path_name):
-		print("ERROR: Attempted to switch to a nonexistent room scene: " + path_name)
+	if not path_name:
+		print("ERROR: Attempted to switch to a nonexistent room scene: " + id)
 		hoverable = true
 		return false
 	
@@ -88,6 +89,22 @@ func switch_room(id: String) -> bool:
 	hoverable = true
 	
 	return true
+
+func find_path(base: String, id: String) -> String:
+	return find_path_recurse(base, id + ".tscn")
+
+func find_path_recurse(base: String, id: String) -> String:
+	
+	if ResourceLoader.exists(base + id):
+		return base + id
+	
+	for file in ResourceLoader.list_directory(base):
+		if file.ends_with('/'):
+			var result = find_path_recurse(base + file, id)
+			if result:
+				return result
+	
+	return ""
 
 func queue_dialog(id: String) -> void:
 	Dialogic.start(id)
