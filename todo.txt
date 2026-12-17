@@ -1,3 +1,2 @@
-- Allow rooms in subdirectories in /scenes/pacbox_rooms (recursive search for id)
 - Wrapped rooms
 - Savegame system
