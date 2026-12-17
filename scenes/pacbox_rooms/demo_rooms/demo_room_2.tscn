@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cttc810i634av"]
 
+[ext_resource type="PackedScene" uid="uid://u805ruvicv7a" path="res://scenes/pacbox/wrapped_movement_controller.tscn" id="1_ld8pq"]
 [ext_resource type="PackedScene" uid="uid://coxckt01weaih" path="res://scenes/pacbox/clicker.tscn" id="1_u5g57"]
 [ext_resource type="Texture2D" uid="uid://b2c717dfd538w" path="res://assets/img/bg/bg2.jpg" id="1_unl4h"]
 [ext_resource type="Texture2D" uid="uid://cve5y8yu2u00b" path="res://assets/img/icon.svg" id="2_gbtlj"]
@@ -12,30 +13,45 @@ size = Vector2(128, 128)
 
 [node name="DemoRoom2" type="Node2D" unique_id=285811660]
 
-[node name="Background" type="Sprite2D" parent="." unique_id=1284599918]
+[node name="Immovables" type="Node2D" parent="." unique_id=221078709]
+
+[node name="LeftBound" type="Marker2D" parent="Immovables" unique_id=704545928]
+position = Vector2(-125, 0)
+
+[node name="RightBound" type="Marker2D" parent="Immovables" unique_id=1284060379]
+position = Vector2(1275, 0)
+
+[node name="Movables" type="Node2D" parent="." unique_id=1668172774]
+
+[node name="WrappedMovementController" parent="Movables" unique_id=795028048 node_paths=PackedStringArray("left_bound", "right_bound") instance=ExtResource("1_ld8pq")]
+left_bound = NodePath("../../Immovables/LeftBound")
+right_bound = NodePath("../../Immovables/RightBound")
+
+[node name="Background" type="Sprite2D" parent="Movables" unique_id=1284599918]
+position = Vector2(-125, 0)
 texture = ExtResource("1_unl4h")
 centered = false
 
-[node name="Clickers" type="Node2D" parent="." unique_id=1752323861]
+[node name="Clickers" type="Node2D" parent="Movables" unique_id=1752323861]
 
-[node name="Clicker1" parent="Clickers" unique_id=881771067 instance=ExtResource("1_u5g57")]
-position = Vector2(310, 475)
+[node name="Clicker1" parent="Movables/Clickers" unique_id=881771067 instance=ExtResource("1_u5g57")]
+position = Vector2(144, 421)
 still_image = ExtResource("2_gbtlj")
 hover_image = ExtResource("4_fnusw")
 hover_sound = ExtResource("5_n4roc")
 click_sound = ExtResource("6_inmj5")
 event_id = "demo_event_dialog_2"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Clickers/Clicker1" unique_id=1353480532]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Movables/Clickers/Clicker1" unique_id=1353480532]
 shape = SubResource("RectangleShape2D_q3oo3")
 
-[node name="Clicker2" parent="Clickers" unique_id=278429788 instance=ExtResource("1_u5g57")]
-position = Vector2(861, 475)
+[node name="Clicker2" parent="Movables/Clickers" unique_id=278429788 instance=ExtResource("1_u5g57")]
+position = Vector2(1018, 413)
 still_image = ExtResource("2_gbtlj")
 hover_image = ExtResource("4_fnusw")
 hover_sound = ExtResource("5_n4roc")
 click_sound = ExtResource("6_inmj5")
 event_id = "demo_event_go_room1"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Clickers/Clicker2" unique_id=1250612019]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Movables/Clickers/Clicker2" unique_id=1250612019]
 shape = SubResource("RectangleShape2D_q3oo3")

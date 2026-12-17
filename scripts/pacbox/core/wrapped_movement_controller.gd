@@ -75,12 +75,10 @@ func move_room(move_speed: float) -> void:
 	
 	var left_bound_pos = new_pos + left_bound.position.x
 	if left_bound_pos > get_viewport_rect().size.x:
-		print("LEFT  ", Time.get_ticks_msec())
 		new_pos -= bound_diff
 	
 	var right_bound_pos = new_pos + right_bound.position.x
 	if right_bound_pos < 0:
-		print("RIGHT ", Time.get_ticks_msec())
 		new_pos += bound_diff
 	
 	parent.position.x = new_pos
