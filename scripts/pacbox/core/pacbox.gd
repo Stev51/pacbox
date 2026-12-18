@@ -6,6 +6,7 @@ extends Node2D
 @onready var savestate = SaveState.new()
 
 @onready var room_node = $Room
+@onready var save_menu_node = $SaveMenu
 
 var current_room_path: String = ""
 
@@ -17,7 +18,12 @@ func _ready() -> void:
 	viewport.physics_object_picking_first_only = false
 	viewport.physics_object_picking_sort = true
 	
+	hide_save_menu()
 	disable()
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("save_menu"):
+			toggle_save_menu()
 
 func start(room_id: String) -> void:
 	if switch_room(room_id):
@@ -30,6 +36,20 @@ func enable() -> void:
 
 func disable() -> void:
 	visible = false
+
+func show_save_menu() -> void:
+	hoverable = false
+	save_menu_node.enable()
+
+func hide_save_menu() -> void:
+	save_menu_node.disable()
+	hoverable = true
+
+func toggle_save_menu() -> void:
+	if save_menu_node.visible:
+		hide_save_menu()
+	else:
+		show_save_menu()
 
 func call_event(id: String) -> void:
 	events.call_event(id)
@@ -117,9 +137,19 @@ func save_state() -> void:
 	savestate.save_state()
 
 func load_state() -> void:
+	
 	savestate.load_state()
-	switch_room(current_room_path)
+	
+	if current_room_path:
+		fade_to_room(current_room_path)
+	else:
+		print("ERROR: Loaded blank room path; skipping fade")
 
 func load_state_no_fade() -> void:
+	
 	savestate.load_state()
-	switch_room(current_room_path)
+	
+	if current_room_path:
+		switch_room(current_room_path)
+	else:
+		print("ERROR: Loaded blank room path; skipping switch")

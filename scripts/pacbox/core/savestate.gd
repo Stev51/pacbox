@@ -1,5 +1,8 @@
 class_name SaveState
 
+func check_if_save_exists() -> bool:
+	return FileAccess.file_exists(PACBox.params.save_location)
+
 func save_state() -> void:
 	var save_contents = _create_save_contents()
 	_write_to_file(save_contents)
@@ -34,12 +37,12 @@ func _read_from_file() -> Dictionary:
 
 func _load_save(save_contents: Dictionary) -> void:
 	
-	if save_contents["current_room_path"] is String:
+	if "current_room_path" in save_contents and save_contents["current_room_path"] is String:
 		PACBox.current_room_path = save_contents["current_room_path"]
 	else:
 		print("ERROR: Invalid room path read from loaded save; skipping room path load")
 	
-	if save_contents["flags"] is Dictionary:
+	if "flags" in save_contents and save_contents["flags"] is Dictionary:
 		PACBox.flags.flags = save_contents["flags"]
 	else:
 		print("ERROR: Invalid flags read from loaded save; skipping flags load")

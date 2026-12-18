@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bfb23w0q4a1i2"]
+
+[ext_resource type="Script" uid="uid://rjn62lgltdy6" path="res://scripts/pacbox/core/save_menu.gd" id="1_t55y7"]
+
+[node name="SaveMenu" type="Control" unique_id=1858056791]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t55y7")
+
+[node name="Background" type="ColorRect" parent="." unique_id=2132227280]
+layout_mode = 1
+offset_left = 351.0
+offset_top = 275.0
+offset_right = 801.0
+offset_bottom = 425.0
+color = Color(0.50140655, 0.5014065, 0.5014065, 1)
+
+[node name="SaveButton" type="Button" parent="." unique_id=1936220618]
+layout_mode = 1
+offset_left = 392.0
+offset_top = 297.5
+offset_right = 560.0
+offset_bottom = 350.5
+theme_override_font_sizes/font_size = 32
+text = "Save State"
+
+[node name="LoadButton" type="Button" parent="." unique_id=741718749]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 590.5
+offset_top = 297.5
+offset_right = 761.5
+offset_bottom = 350.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Load State"
+
+[node name="StatusText" type="RichTextLabel" parent="." unique_id=2021373824]
+layout_mode = 0
+offset_left = 356.0
+offset_top = 359.0
+offset_right = 796.0
+offset_bottom = 421.0
+theme_override_font_sizes/normal_font_size = 24
+text = "Placeholder text..."
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
