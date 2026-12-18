@@ -10,7 +10,9 @@ extends Node2D
 
 var current_room_path: String = ""
 
+var paused = false
 var hoverable = true
+var idle = true
 
 func _ready() -> void:
 	
@@ -38,11 +40,14 @@ func disable() -> void:
 	visible = false
 
 func show_save_menu() -> void:
-	hoverable = false
-	save_menu_node.enable()
+	if idle:
+		hoverable = false
+		paused = true
+		save_menu_node.enable()
 
 func hide_save_menu() -> void:
 	save_menu_node.disable()
+	paused = false
 	hoverable = true
 
 func toggle_save_menu() -> void:
@@ -80,6 +85,7 @@ func play_global_sound(sound: AudioStream, volume_db: float = 0.0) -> void:
 func fade_to_room(id: String) -> bool:
 	
 	hoverable = false
+	idle = false
 	
 	FadeScreen.fade_out()
 	await FadeScreen.fade_out_finished
@@ -89,16 +95,16 @@ func fade_to_room(id: String) -> bool:
 	FadeScreen.fade_in()
 	await FadeScreen.fade_in_finished
 	
+	hoverable = true
+	idle = true
+	
 	return result
 
 func switch_room(id: String) -> bool:
 	
-	hoverable = false
-	
 	var path_name = find_path("res://scenes/pacbox_rooms/", id)
 	if not path_name:
 		print("ERROR: Attempted to switch to a nonexistent room scene: " + id)
-		hoverable = true
 		return false
 	
 	current_room_path = path_name
@@ -108,7 +114,6 @@ func switch_room(id: String) -> bool:
 		child.queue_free()
 	room_node.add_child(new_room)
 	
-	hoverable = true
 	return true
 
 func find_path(base: String, id: String) -> String:
