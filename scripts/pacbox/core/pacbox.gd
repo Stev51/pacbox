@@ -1,10 +1,13 @@
 extends Node2D
 
+@onready var params = Parameters.new()
 @onready var events = Events.new()
 @onready var flags = Flags.new()
-@onready var params = Parameters.new()
+@onready var savestate = SaveState.new()
 
 @onready var room_node = $Room
+
+var current_room_path: String = ""
 
 var hoverable = true
 
@@ -72,23 +75,20 @@ func switch_room(id: String) -> bool:
 	
 	hoverable = false
 	
-	#var path_name = "res://scenes/pacbox_rooms/" + id + ".tscn"
 	var path_name = find_path("res://scenes/pacbox_rooms/", id)
-	
 	if not path_name:
 		print("ERROR: Attempted to switch to a nonexistent room scene: " + id)
 		hoverable = true
 		return false
 	
+	current_room_path = path_name
 	var new_room = load(path_name).instantiate()
 	
 	for child in room_node.get_children():
 		child.queue_free()
-	
 	room_node.add_child(new_room)
 	
 	hoverable = true
-	
 	return true
 
 func find_path(base: String, id: String) -> String:
@@ -112,3 +112,14 @@ func queue_dialog(id: String) -> void:
 
 func is_dialog_active() -> bool:
 	return (Dialogic.current_timeline != null)
+
+func save_state() -> void:
+	savestate.save_state()
+
+func load_state() -> void:
+	savestate.load_state()
+	switch_room(current_room_path)
+
+func load_state_no_fade() -> void:
+	savestate.load_state()
+	switch_room(current_room_path)

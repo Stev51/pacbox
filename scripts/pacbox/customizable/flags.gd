@@ -1,5 +1,5 @@
 class_name Flags
 
-var flags = {
+var flags: Dictionary = {
 	"demo_flag": false
 }

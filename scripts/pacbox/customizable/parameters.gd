@@ -1,5 +1,11 @@
 class_name Parameters
 
+#--- META VARIABLES ---#
+
+# Savestate file location
+# Default: "   "
+const save_location: String = "user://slot1.sav"
+
 #--- SCREEN MOVEMENT VARIABLES ---#
 
 # How fast should the screen move when the mouse is at the borders?

@@ -1,1 +1,3 @@
 - Savegame system
+- Rewrite classes as static
+- Go through APIs and add underscore to private functions
