@@ -60,7 +60,7 @@ func toggle_save_menu() -> void:
 		show_save_menu()
 
 func call_event(id: String) -> void:
-	events.call_event(id)
+	events._call_event(id)
 
 func get_flag(key: String):
 	if key in flags.flags:
@@ -121,16 +121,16 @@ func switch_room(id: String) -> bool:
 	return true
 
 func find_path(base: String, id: String) -> String:
-	return find_path_recurse(base, id + ".tscn")
+	return _find_path_recurse(base, id + ".tscn")
 
-func find_path_recurse(base: String, id: String) -> String:
+func _find_path_recurse(base: String, id: String) -> String:
 	
 	if ResourceLoader.exists(base + id):
 		return base + id
 	
 	for file in ResourceLoader.list_directory(base):
 		if file.ends_with('/'):
-			var result = find_path_recurse(base + file, id)
+			var result = _find_path_recurse(base + file, id)
 			if result:
 				return result
 	
@@ -150,11 +150,11 @@ func _on_timeline_ended() -> void:
 		idle = true
 
 func save_state() -> void:
-	savestate.save_state()
+	savestate._save_state()
 
 func load_state() -> void:
 	
-	savestate.load_state()
+	savestate._load_state()
 	
 	if current_room_id:
 		fade_to_room(current_room_id)

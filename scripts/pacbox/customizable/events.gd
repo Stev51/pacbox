@@ -1,6 +1,6 @@
 class_name Events
 
-func call_event(id: String) -> void:
+func _call_event(id: String) -> void:
 	match id:
 		"demo_event_go_room1":
 			

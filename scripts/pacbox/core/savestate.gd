@@ -3,7 +3,7 @@ class_name SaveState
 func check_if_save_exists() -> bool:
 	return FileAccess.file_exists(PACBox.params.save_location)
 
-func save_state() -> void:
+func _save_state() -> void:
 	var save_contents = _create_save_contents()
 	_write_to_file(save_contents)
 
@@ -18,7 +18,7 @@ func _write_to_file(save_contents: Dictionary) -> void:
 	file.store_string(var_to_str(save_contents))
 	file.close()
 
-func load_state() -> void:
+func _load_state() -> void:
 	
 	if not FileAccess.file_exists(PACBox.params.save_location):
 		print("ERROR: Tried to load missing savestate file! Canceling load")

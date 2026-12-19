@@ -14,10 +14,10 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if parent and not PACBox.paused:
-		var move_speed = get_move_speed(delta)
-		move_room(move_speed)
+		var move_speed = _get_move_speed(delta)
+		_move_room(move_speed)
 
-func get_move_speed(delta: float) -> float:
+func _get_move_speed(delta: float) -> float:
 	
 	var viewport_x := get_viewport_rect().size.x
 	var mouse_x = get_viewport().get_mouse_position().x
@@ -28,7 +28,7 @@ func get_move_speed(delta: float) -> float:
 	
 	return move_speed
 
-func move_room(move_speed: float) -> void:
+func _move_room(move_speed: float) -> void:
 	
 	var new_pos = parent.position.x + move_speed
 	

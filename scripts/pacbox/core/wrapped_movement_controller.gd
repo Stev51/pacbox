@@ -28,12 +28,12 @@ func _ready() -> void:
 	# Set up duplicates
 	if valid:
 		bound_diff = abs(right_bound.position.x - left_bound.position.x)
-		create_duplicate_rooms.call_deferred()
+		_create_duplicate_rooms.call_deferred()
 
-func create_duplicate_rooms() -> void:
+func _create_duplicate_rooms() -> void:
 	
-	left_dupe = create_duplicate_room("Left")
-	right_dupe = create_duplicate_room("Right")
+	left_dupe = _create_duplicate_room("Left")
+	right_dupe = _create_duplicate_room("Right")
 	
 	parent.add_child(left_dupe)
 	left_dupe.position.x = -bound_diff
@@ -41,7 +41,7 @@ func create_duplicate_rooms() -> void:
 	parent.add_child(right_dupe)
 	right_dupe.position.x = bound_diff
 
-func create_duplicate_room(name_append: String) -> Node2D:
+func _create_duplicate_room(name_append: String) -> Node2D:
 	
 	var dupe = parent.duplicate()
 	
@@ -55,10 +55,10 @@ func create_duplicate_room(name_append: String) -> Node2D:
 
 func _physics_process(delta: float) -> void:
 	if valid and not PACBox.paused:
-		var move_speed = get_move_speed(delta)
-		move_room(move_speed)
+		var move_speed = _get_move_speed(delta)
+		_move_room(move_speed)
 
-func get_move_speed(delta: float) -> float:
+func _get_move_speed(delta: float) -> float:
 	
 	var viewport_x := get_viewport_rect().size.x
 	var mouse_x = get_viewport().get_mouse_position().x
@@ -69,7 +69,7 @@ func get_move_speed(delta: float) -> float:
 	
 	return move_speed
 
-func move_room(move_speed: float) -> void:
+func _move_room(move_speed: float) -> void:
 	
 	var new_pos = parent.position.x + move_speed
 	

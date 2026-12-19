@@ -40,9 +40,9 @@ func _ready() -> void:
 	hover_sound_node.stream = hover_sound
 	hover_sound_node.volume_db = hover_sound_volume_db
 	
-	update_display_mode(display_mode)
+	_update_display_mode(display_mode)
 
-func update_display_mode(mode: DisplayMode) -> void:
+func _update_display_mode(mode: DisplayMode) -> void:
 	
 	display_mode = mode
 	
@@ -57,17 +57,17 @@ func update_display_mode(mode: DisplayMode) -> void:
 			still_sprite_node.visible = false
 			anim_sprite_node.visible = false
 
-func call_event() -> void:
+func _call_event() -> void:
 	PACBox.call_event(event_id)
 
 func still_img() -> void:
-	update_display_mode(DisplayMode.STILL_IMAGE)
+	_update_display_mode(DisplayMode.STILL_IMAGE)
 
 func anim_img() -> void:
-	update_display_mode(DisplayMode.ANIMATED_IMAGE)
+	_update_display_mode(DisplayMode.ANIMATED_IMAGE)
 
 func hide_img() -> void:
-	update_display_mode(DisplayMode.HIDDEN_IMAGE)
+	_update_display_mode(DisplayMode.HIDDEN_IMAGE)
 
 func enable() -> void:
 	visible = true
@@ -85,7 +85,7 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 			if click_sound:
 				PACBox.play_global_sound(click_sound, click_sound_volume_db)
 			
-			call_event()
+			_call_event()
 
 func _on_mouse_entered() -> void:
 	if PACBox.idle and PACBox.hoverable:
