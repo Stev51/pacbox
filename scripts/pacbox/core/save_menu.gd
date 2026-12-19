@@ -12,7 +12,7 @@ func disable() -> void:
 	visible = false
 
 func refresh() -> void:
-	if PACBox.savestate.check_if_save_exists():
+	if SaveState.check_if_save_exists():
 		
 		status_text_node.text = "Existing save found"
 		load_button_node.disabled = false

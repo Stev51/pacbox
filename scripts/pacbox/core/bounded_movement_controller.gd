@@ -22,9 +22,9 @@ func _get_move_speed(delta: float) -> float:
 	var viewport_x := get_viewport_rect().size.x
 	var mouse_x = get_viewport().get_mouse_position().x
 	
-	var left_percent = clampf(inverse_lerp(PACBox.params.SCREEN_DETECT_PERCENT, 0.0, mouse_x / viewport_x), 0.0, 1.0)
-	var right_percent = clampf(inverse_lerp(1.0 - PACBox.params.SCREEN_DETECT_PERCENT, 1.0, mouse_x / viewport_x), 0.0, 1.0)
-	var move_speed = (left_percent - right_percent) * PACBox.params.MAX_SCREEN_MOVE_SPEED * delta
+	var left_percent = clampf(inverse_lerp(Parameters.SCREEN_DETECT_PERCENT, 0.0, mouse_x / viewport_x), 0.0, 1.0)
+	var right_percent = clampf(inverse_lerp(1.0 - Parameters.SCREEN_DETECT_PERCENT, 1.0, mouse_x / viewport_x), 0.0, 1.0)
+	var move_speed = (left_percent - right_percent) * Parameters.MAX_SCREEN_MOVE_SPEED * delta
 	
 	return move_speed
 

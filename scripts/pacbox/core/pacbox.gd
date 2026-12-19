@@ -1,10 +1,5 @@
 extends Node2D
 
-@onready var params = Parameters.new()
-@onready var events = Events.new()
-@onready var flags = Flags.new()
-@onready var savestate = SaveState.new()
-
 @onready var room_node = $Room
 @onready var save_menu_node = $SaveMenu
 
@@ -60,19 +55,19 @@ func toggle_save_menu() -> void:
 		show_save_menu()
 
 func call_event(id: String) -> void:
-	events._call_event(id)
+	Events._call_event(id)
 
 func get_flag(key: String):
-	if key in flags.flags:
-		return flags.flags[key]
+	if key in Flags.flags:
+		return Flags.flags[key]
 	else:
 		print("ERROR: Accessed invalid story flag \"" + key + "\". Returning NULL as a default value.")
 		return null
 
 # Returns true if flag already existed
 func set_flag(key: String, val) -> bool:
-	var ret_val = (key in flags.flags)
-	flags.flags[key] = val
+	var ret_val = (key in Flags.flags)
+	Flags.flags[key] = val
 	return ret_val
 
 func play_global_sound(sound: AudioStream, volume_db: float = 0.0) -> void:
@@ -150,11 +145,11 @@ func _on_timeline_ended() -> void:
 		idle = true
 
 func save_state() -> void:
-	savestate._save_state()
+	SaveState._save_state()
 
 func load_state() -> void:
 	
-	savestate._load_state()
+	SaveState._load_state()
 	
 	if current_room_id:
 		fade_to_room(current_room_id)
@@ -163,7 +158,7 @@ func load_state() -> void:
 
 func load_state_no_fade() -> void:
 	
-	savestate.load_state()
+	SaveState._load_state()
 	
 	if current_room_id:
 		switch_room(current_room_id)
