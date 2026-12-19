@@ -8,7 +8,7 @@ extends Node2D
 @onready var room_node = $Room
 @onready var save_menu_node = $SaveMenu
 
-var current_room_path: String = ""
+var current_room_id: String = ""
 
 var paused = false
 var hoverable = true
@@ -111,7 +111,7 @@ func switch_room(id: String) -> bool:
 		print("ERROR: Attempted to switch to a nonexistent room scene: " + id)
 		return false
 	
-	current_room_path = path_name
+	current_room_id = id
 	var new_room = load(path_name).instantiate()
 	
 	for child in room_node.get_children():
@@ -156,8 +156,8 @@ func load_state() -> void:
 	
 	savestate.load_state()
 	
-	if current_room_path:
-		fade_to_room(current_room_path)
+	if current_room_id:
+		fade_to_room(current_room_id)
 	else:
 		print("ERROR: Loaded blank room path; skipping fade")
 
@@ -165,7 +165,7 @@ func load_state_no_fade() -> void:
 	
 	savestate.load_state()
 	
-	if current_room_path:
-		switch_room(current_room_path)
+	if current_room_id:
+		switch_room(current_room_id)
 	else:
 		print("ERROR: Loaded blank room path; skipping switch")

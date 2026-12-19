@@ -52,3 +52,6 @@ text = "Placeholder text..."
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[connection signal="pressed" from="SaveButton" to="." method="_on_save_button_pressed"]
+[connection signal="pressed" from="LoadButton" to="." method="_on_load_button_pressed"]

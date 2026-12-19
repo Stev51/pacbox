@@ -9,7 +9,7 @@ func save_state() -> void:
 
 func _create_save_contents() -> Dictionary:
 	return {
-		"current_room_path": PACBox.current_room_path,
+		"current_room_id": PACBox.current_room_id,
 		"flags": PACBox.flags.flags
 	}
 
@@ -37,8 +37,8 @@ func _read_from_file() -> Dictionary:
 
 func _load_save(save_contents: Dictionary) -> void:
 	
-	if "current_room_path" in save_contents and save_contents["current_room_path"] is String:
-		PACBox.current_room_path = save_contents["current_room_path"]
+	if "current_room_id" in save_contents and save_contents["current_room_id"] is String:
+		PACBox.current_room_id = save_contents["current_room_id"]
 	else:
 		print("ERROR: Invalid room path read from loaded save; skipping room path load")
 	

@@ -24,3 +24,12 @@ func refresh() -> void:
 
 func set_status_text(new_text: String) -> void:
 	status_text_node.text = new_text
+
+func _on_save_button_pressed() -> void:
+	PACBox.save_state()
+	refresh()
+	set_status_text("Saved your game!")
+
+func _on_load_button_pressed() -> void:
+	PACBox.load_state()
+	PACBox.hide_save_menu()
