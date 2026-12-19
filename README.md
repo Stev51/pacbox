@@ -26,3 +26,6 @@ Last updated in Godot 4.8!
 - Customize clickers with export variables (add animations, sounds, highlights, etc.)
 - Clicker event IDs hook up to `events.gd`, where you define arbitrary code per event
 - Story variables can be pre-defined in `flags.gd` or created during gameplay through events
+
+### Miscellaneous
+- Built-in minimalist savegame system provided (menu can be assigned to a keybind or in-world events)

@@ -3,8 +3,8 @@ class_name Parameters
 #--- META VARIABLES ---#
 
 # Savestate file location
-# Default: "   "
-const save_location: String = "user://slot1.sav"
+# Default: "user://state.sav"
+const save_location: String = "user://state.sav"
 
 #--- SCREEN MOVEMENT VARIABLES ---#
 
