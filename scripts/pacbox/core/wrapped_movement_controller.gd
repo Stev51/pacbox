@@ -54,7 +54,7 @@ func create_duplicate_room(name_append: String) -> Node2D:
 	return dupe
 
 func _physics_process(delta: float) -> void:
-	if valid:
+	if valid and not PACBox.paused:
 		var move_speed = get_move_speed(delta)
 		move_room(move_speed)
 

@@ -13,7 +13,7 @@ func _ready() -> void:
 		print("ERROR: Movement controller instantiated with invalid parent! Parent should be Node2D or descendent. Movement will be disabled in current room.")
 
 func _physics_process(delta: float) -> void:
-	if parent:
+	if parent and not PACBox.paused:
 		var move_speed = get_move_speed(delta)
 		move_room(move_speed)
 
