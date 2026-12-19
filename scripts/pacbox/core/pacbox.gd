@@ -20,6 +20,9 @@ func _ready() -> void:
 	viewport.physics_object_picking_first_only = false
 	viewport.physics_object_picking_sort = true
 	
+	Dialogic.timeline_started.connect(_on_timeline_started)
+	Dialogic.timeline_ended.connect(_on_timeline_ended)
+	
 	hide_save_menu()
 	disable()
 
@@ -96,7 +99,8 @@ func fade_to_room(id: String) -> bool:
 	await FadeScreen.fade_in_finished
 	
 	hoverable = true
-	idle = true
+	if not is_dialog_active():
+		idle = true
 	
 	return result
 
@@ -137,6 +141,13 @@ func queue_dialog(id: String) -> void:
 
 func is_dialog_active() -> bool:
 	return (Dialogic.current_timeline != null)
+
+func _on_timeline_started() -> void:
+	idle = false
+
+func _on_timeline_ended() -> void:
+	if not FadeScreen.showing():
+		idle = true
 
 func save_state() -> void:
 	savestate.save_state()

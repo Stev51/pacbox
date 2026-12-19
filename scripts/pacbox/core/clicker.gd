@@ -78,13 +78,17 @@ func disable() -> void:
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	# Left mouse button pressed
 	if event is InputEventMouseButton and event.pressed and event.button_index == 1:
-		if PACBox.hoverable:
+		if PACBox.idle and PACBox.hoverable:
+			
 			get_viewport().set_input_as_handled()
-			PACBox.play_global_sound(click_sound, click_sound_volume_db)
+			
+			if click_sound:
+				PACBox.play_global_sound(click_sound, click_sound_volume_db)
+			
 			call_event()
 
 func _on_mouse_entered() -> void:
-	if not PACBox.is_dialog_active() and PACBox.hoverable:
+	if PACBox.idle and PACBox.hoverable:
 		hover_sound_node.play()
 		hover_sprite_node.visible = true
 		if hover_shape_node != null:

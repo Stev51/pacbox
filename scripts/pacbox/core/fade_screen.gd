@@ -18,6 +18,9 @@ func fade_in() -> void:
 	await fade_in_finished
 	color_rect.visible = false
 
+func showing() -> bool:
+	return color_rect.visible
+
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	match anim_name:
 		"fade_out":
